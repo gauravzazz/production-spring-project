@@ -9,13 +9,20 @@ spring:
     driver-class-name: org.h2.Driver
     username: sa
     password: password
+    # BREAKING CHANGE: initialization-mode was replaced with spring.sql.init.mode in Spring Boot 3.x
+    initialization-mode: always
   
   # JPA/Hibernate configuration
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: create-drop
-    show-sql: false
+      # BREAKING CHANGE: use-new-id-generator-mappings was removed in Spring Boot 3.x
+      use-new-id-generator-mappings: true
+      naming:
+        # BREAKING CHANGE: physical-strategy was deprecated, should use physical-strategy class
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
     properties:
       hibernate:
         format_sql: true
@@ -54,12 +61,19 @@ spring:
       password: admin123
       roles: ADMIN
   
+  # BREAKING CHANGE: spring.data.web properties may have different behavior in Spring Boot 3.x
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 2000
+  
   # Actuator configuration
   management:
     endpoints:
       web:
         exposure:
-          include: health,info,metrics,prometheus
+          include: health,info,metrics,prometheus,env
     endpoint:
       health:
         show-details: when-authorized
@@ -67,12 +81,18 @@ spring:
       export:
         prometheus:
           enabled: true
+      web:
+        server:
+          # BREAKING CHANGE: This property may have been renamed or removed
+          auto-time-requests: true
 
 # Server configuration
 server:
   port: 8080
+  # BREAKING CHANGE: server.servlet.path was renamed to spring.mvc.servlet.path in Spring Boot 3.x
   servlet:
     context-path: /api
+    path: /api
   compression:
     enabled: true
     mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
@@ -80,6 +100,7 @@ server:
     include-message: always
     include-binding-errors: always
 
+# BREAKING CHANGE: These logging properties were deprecated and renamed in Spring Boot 3.x
 # Logging configuration
 logging:
   level:
@@ -92,6 +113,10 @@ logging:
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
   file:
     name: logs/application.log
+  # BREAKING CHANGE: logging.file was replaced with logging.file.name
+  file: application.log
+  # BREAKING CHANGE: logging.path was replaced with logging.file.path
+  path: /var/log
 
 # Application-specific configuration
 app:

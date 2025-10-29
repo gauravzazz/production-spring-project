@@ -64,27 +64,32 @@ public class SecurityConfig {
             .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             .and()
-            .authorizeHttpRequests(authz -> authz
+            .authorizeRequests(authz -> authz
                 // Public endpoints
-                .requestMatchers("/api/auth/**", "/auth/**").permitAll()
-                .requestMatchers("/api/h2-console/**", "/h2-console/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/posts/**", "/posts/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/tags/**", "/tags/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/comments/**", "/comments/**").permitAll()
+                .antMatchers("/api/auth/**").permitAll()
+                .antMatchers("/auth/**").permitAll()
+                .antMatchers("/api/h2-console/**").permitAll()
+                .antMatchers("/h2-console/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/posts/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/posts/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/tags/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/tags/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/comments/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/comments/**").permitAll()
                 
                 // Admin only endpoints
-                .requestMatchers(HttpMethod.DELETE, "/users/**").hasRole("ADMIN")
-                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/users/**").hasRole("ADMIN")
+                .antMatchers("/admin/**").hasRole("ADMIN")
                 
                 // Moderator endpoints
-                .requestMatchers(HttpMethod.PUT, "/comments/*/approve").hasAnyRole("ADMIN", "MODERATOR")
-                .requestMatchers(HttpMethod.DELETE, "/comments/**").hasAnyRole("ADMIN", "MODERATOR")
+                .antMatchers(HttpMethod.PUT, "/comments/*/approve").hasAnyRole("ADMIN", "MODERATOR")
+                .antMatchers(HttpMethod.DELETE, "/comments/**").hasAnyRole("ADMIN", "MODERATOR")
                 
                 // User endpoints
-                .requestMatchers(HttpMethod.POST, "/posts/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
-                .requestMatchers(HttpMethod.PUT, "/posts/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
-                .requestMatchers(HttpMethod.DELETE, "/posts/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
-                .requestMatchers(HttpMethod.POST, "/comments/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
+                .antMatchers(HttpMethod.POST, "/posts/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
+                .antMatchers(HttpMethod.PUT, "/posts/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
+                .antMatchers(HttpMethod.DELETE, "/posts/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
+                .antMatchers(HttpMethod.POST, "/comments/**").hasAnyRole("USER", "ADMIN", "MODERATOR")
                 
                 // All other requests need authentication
                 .anyRequest().authenticated()

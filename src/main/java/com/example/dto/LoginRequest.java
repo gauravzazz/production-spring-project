@@ -1,6 +1,6 @@
 package com.example.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 
 /**
  * DTO for login request.
